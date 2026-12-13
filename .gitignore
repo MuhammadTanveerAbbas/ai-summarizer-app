@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# npm lockfile (project uses pnpm)
+package-lock.json
+
+# build output
+dist/
+
+# env keep .env.example, ignore the real one
+.env
+.env.local
+.env.*.local
+
+# editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*

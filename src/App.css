@@ -3,106 +3,152 @@
 @tailwind utilities;
 
 /*
-  📌 Note: The background grid and gradient style draws inspiration from https://dub.sh
-  (credit to the original creator).
+  AI Summarizer design system
+  Paper and ink. Flat surfaces, one accent, no gradients.
+  Tokens live in tailwind.config.js.
 */
 
-/* ----------------------------- */
-/* 🎯 MAIN BACKGROUND CONTAINER */
-/* ----------------------------- */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
 
-.main {
-  @apply fixed flex justify-center w-screen min-h-screen px-6 pt-[120px] pb-[160px] pointer-events-none;
-}
+  html {
+    @apply overflow-x-clip scroll-smooth;
+  }
 
-.main::before {
-  content: "";
-  @apply absolute w-full h-full top-0 z-20;
-  background: radial-gradient(circle, rgba(2, 0, 36, 0) 0, #fafafa 100%);
-}
+  body {
+    @apply overflow-x-clip bg-paper font-sans text-ink antialiased;
+  }
 
-.main::after {
-  content: "";
-  @apply absolute w-full h-full top-0 z-10 opacity-40 invert;
-  background-image: url("/src/assets/grid.svg");
-  background-size: cover;
-}
+  ::selection {
+    @apply bg-accent-soft text-ink;
+  }
 
-/* -------------------------- */
-/* 🌈 GRADIENT OVERLAY */
-/* -------------------------- */
+  /*
+    Hide scrollbars on every screen and browser.
+    Scrolling still works with the wheel, trackpad, touch and keyboard.
+  */
+  * {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* old Edge and IE */
+  }
 
-.gradient {
-  @apply absolute w-full h-full max-w-[640px] z-30;
-  background-image: radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 1) 0px, transparent 0%),
-    radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 1) 0px, transparent 50%),
-    radial-gradient(at 52% 99%, hsla(354, 98%, 61%, 1) 0px, transparent 50%),
-    radial-gradient(at 10% 29%, hsla(256, 96%, 67%, 1) 0px, transparent 50%),
-    radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 1) 0px, transparent 50%),
-    radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 1) 0px, transparent 50%),
-    radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 1) 0px, transparent 50%);
-  filter: blur(100px) saturate(150%);
-  opacity: 0.15;
-  top: 80px;
-}
+  *::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, new Edge, Opera */
+    width: 0;
+    height: 0;
+  }
 
-/* 📱 Responsive Padding Fix */
-@media (max-width: 640px) {
-  .main {
-    @apply p-0;
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
-
-/* --------------------------------- */
-/* 🎨 TAILWIND COMPONENTS OVERRIDES */
-/* --------------------------------- */
 
 @layer components {
-  .app {
-    @apply relative z-10 flex flex-col items-center justify-center max-w-7xl mx-auto px-6 sm:px-16;
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
-  .black_btn {
-    @apply rounded-full border border-black bg-black py-1.5 px-5 text-sm text-white transition hover:bg-white hover:text-black;
+  .wordmark {
+    @apply text-[17px] font-medium tracking-[-0.01em] text-ink;
   }
 
-  .head_text {
-    @apply mt-5 text-center text-5xl font-extrabold leading-tight text-black sm:text-6xl;
+  .nav-link {
+    @apply inline-flex items-center gap-2 rounded-control px-2 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:bg-subtle hover:text-ink;
   }
 
-  .orange_gradient {
-    @apply bg-gradient-to-r from-amber-500 via-orange-600 to-yellow-500 bg-clip-text text-transparent;
+  .display {
+    @apply font-display text-[clamp(2.75rem,7vw,4.5rem)] font-normal leading-[1.04] tracking-[-0.01em] text-ink;
   }
 
-  .desc {
-    @apply mt-5 max-w-2xl text-center text-lg text-gray-600 sm:text-xl;
+  .lead {
+    @apply max-w-md text-base leading-relaxed text-ink-2 sm:text-lg;
   }
 
-  .url_input {
-    @apply w-full block py-2.5 pl-10 pr-12 text-sm font-medium shadow-lg font-satoshi border border-gray-200 rounded-md bg-white focus:border-black focus:outline-none focus:ring-0;
+  .label {
+    @apply text-[13px] font-medium text-ink-2;
   }
 
-  .submit_btn {
-    @apply absolute inset-y-0 right-0 my-1.5 mr-1.5 flex w-10 items-center justify-center rounded border border-gray-200 text-sm font-medium text-gray-400 hover:text-gray-700 hover:border-gray-700;
+  .meta {
+    @apply font-mono text-xs text-ink-3;
   }
 
-  .link_card {
-    @apply flex flex-row items-center justify-start gap-3 p-3 bg-white border border-gray-200 rounded-lg cursor-pointer;
+  .field {
+    @apply flex min-w-0 flex-1 items-center gap-2.5 rounded-control border border-line-strong bg-surface px-3.5 py-2.5 transition-colors focus-within:border-ink;
   }
 
-  .copy_btn {
-    @apply w-7 h-7 flex items-center justify-center rounded-full bg-white/10 backdrop-blur cursor-pointer;
-    box-shadow: inset 10px -50px 94px 0 rgba(199, 199, 199, 0.2);
-    /* ✅ Fixed Custom Shadow */
+  /* 16px on phones so iOS does not zoom when the field gets focus. */
+  .input {
+    @apply min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-ink-3 focus:outline-none disabled:cursor-not-allowed disabled:text-ink-3 sm:text-[15px];
   }
 
-  .blue_gradient {
-    @apply font-black bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent;
+  /* The field border shows focus, so the input itself needs no orange ring. */
+  .input:focus-visible {
+    @apply ring-0 ring-offset-0;
   }
 
-  .summary_box {
-    @apply p-4 rounded-xl border border-gray-200 bg-white/20 backdrop-blur;
-    box-shadow: inset 10px -50px 94px 0 rgba(199, 199, 199, 0.2);
-    /* ✅ Fixed Custom Shadow */
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-control bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-ink/90 active:bg-ink disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-control px-2.5 py-1.5 text-sm font-medium text-ink-2 transition-colors hover:bg-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-danger-soft px-2.5 py-1.5 text-sm font-medium text-danger transition-colors hover:bg-danger hover:text-surface;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control text-ink-3 transition-colors hover:bg-paper hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-surface;
+  }
+
+  .panel-title {
+    @apply text-[15px] font-medium text-ink;
+  }
+
+  .summary-text {
+    @apply font-display text-[19px] leading-[1.65] text-ink sm:text-[21px];
+  }
+
+  .skeleton {
+    @apply rounded bg-subtle;
+  }
+
+  .history-row {
+    @apply flex items-center gap-1 rounded-control transition-colors hover:bg-subtle;
+  }
+
+  /* Touch screens get 44px targets; a mouse does not need them. */
+  @media (pointer: coarse) {
+    .nav-link,
+    .btn-quiet,
+    .btn-danger,
+    .icon-btn {
+      min-height: 44px;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+    }
   }
 }

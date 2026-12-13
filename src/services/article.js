@@ -1,25 +1,36 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { parseReaderResponse, readArticle } from "../lib/reader";
+import { summarizeText } from "../lib/summarize";
+import { siteNameOf } from "../lib/url";
 
-const rapidApiKey = import.meta.env.VITE_RAPID_API_ARTICLE_KEY;
-
+/**
+ * Summarize a public article URL.
+ * The article is read by the free reader and the summary is made locally
+ * by src/lib/summarize.js, so no API key is needed.
+ */
 export const articleApi = createApi({
   reducerPath: "articleApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://article-extractor-and-summarizer.p.rapidapi.com/",
-    prepareHeaders: (headers) => {
-      headers.set("X-RapidAPI-Key", rapidApiKey);
-      headers.set(
-        "X-RapidAPI-Host",
-        "article-extractor-and-summarizer.p.rapidapi.com"
-      );
-      return headers;
-    },
-  }),
 
   endpoints: (builder) => ({
     getSummary: builder.query({
-      query: (params) =>
-        `/summarize?url=${encodeURIComponent(params.articleUrl)}&length=3`,
+      async queryFn({ articleUrl }) {
+        try {
+          const { title, content } = parseReaderResponse(
+            await readArticle(articleUrl)
+          );
+          const summary = summarizeText(content);
+          if (!summary) {
+            throw new Error(
+              "No readable text came back for this link. Try another article."
+            );
+          }
+          return {
+            data: { summary, title, siteName: siteNameOf(articleUrl, title) },
+          };
+        } catch (error) {
+          return { error: { status: "CUSTOM_ERROR", error: error.message } };
+        }
+      },
     }),
   }),
 });
