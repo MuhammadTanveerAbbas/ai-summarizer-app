@@ -4,9 +4,6 @@
   <p align="center">Paste an article URL and get a short summary in seconds.</p>
   <img src="./public/og.png" alt="AI Summarizer: turn long articles into short, clear summaries" width="600" />
   <p align="center">
-    <a href="https://url-ai-summarizer.vercel.app/">url-ai-summarizer.vercel.app</a>
-    ·
-    <a href="https://github.com/MuhammadTanveerAbbas/ai-summarizer-app">GitHub repository</a>
   </p>
 </div>
 
